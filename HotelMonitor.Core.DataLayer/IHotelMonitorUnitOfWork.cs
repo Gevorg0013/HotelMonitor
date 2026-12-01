@@ -10,11 +10,7 @@ public interface IHotelMonitorUnitOfWork
 
     IGenericRepository<MonitorImage> MonitorImageRepository { get; }
 
-    Task SaveChangesAsync(CancellationToken ct = default);
+    Task SaveChangesAsync();
 
-    /// <summary>Disposing the transaction without committing it rolls it back.</summary>
-    Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken ct = default);
-
-    /// <summary>Forgets pending changes, so the context stays usable after a failed save.</summary>
     void DiscardChanges();
 }

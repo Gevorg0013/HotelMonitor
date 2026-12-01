@@ -13,10 +13,7 @@ public class HotelMonitorUnitOfWork(HotelMonitorDbContext context) : IHotelMonit
 
     public IGenericRepository<MonitorImage> MonitorImageRepository => _monitorImageRepository ??= new GenericRepository<MonitorImage>(context);
 
-    public Task SaveChangesAsync(CancellationToken ct = default) => context.SaveChangesAsync(ct);
-
-    public Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken ct = default) =>
-        context.Database.BeginTransactionAsync(ct);
+    public Task SaveChangesAsync() => context.SaveChangesAsync();
 
     public void DiscardChanges() => context.ChangeTracker.Clear();
 }
